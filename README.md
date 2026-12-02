@@ -15,7 +15,7 @@ The project aims to explore computer-vision methods for:
 - Collecting optional lifestyle and skin-history responses and presenting them separately from image-derived findings.
 - Building an interactive demonstration with Streamlit.
 
-## Planned technology
+## Technology
 
 - **Language:** Python
 - **Deep learning:** PyTorch
@@ -28,7 +28,7 @@ The project aims to explore computer-vision methods for:
 
 The final model choices will depend on dataset suitability, licensing, label quality, compute limits, and evaluation results.
 
-## Planned workflow
+## Workflow
 
 1. Review candidate datasets, their labels, licenses, and demographic coverage.
 2. Define supported tasks and annotation categories.
@@ -40,7 +40,7 @@ The final model choices will depend on dataset suitability, licensing, label qua
 8. Integrate a questionnaire that reports self-described factors without claiming causation.
 9. Build the Streamlit demonstration and document limitations.
 
-## Planned repository structure
+## Repository structure
 
 ```text
 skin-health-ai/
