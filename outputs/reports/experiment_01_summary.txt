@@ -1,0 +1,48 @@
+SKIN HEALTH AI
+DEEP LEARNING COURSE PROJECT
+
+EXPERIMENT 01: CUSTOM CNN
+
+Hardware:
+AMD Ryzen 5 5625U
+14 GB RAM
+CPU Training
+
+Dataset:
+Total images: 1388
+Training: 971
+Validation: 208
+Testing: 209
+
+Architecture:
+Custom CNN
+Trainable parameters: 340676
+Image size: 160x160
+Batch size: 16
+Maximum epochs: 15
+Optimizer: Adam
+Loss: Weighted Cross Entropy
+
+FINAL TEST RESULTS:
+
+Accuracy: 54.07%
+Macro F1-score: 42.07%
+Weighted F1-score: 57.00%
+
+CLASS-WISE F1:
+
+Acne: 0.41
+Perioral Dermatitis: 0.15
+Pigmentation: 0.67
+Rosacea: 0.44
+
+Conclusion:
+The initial CNN successfully completed training.
+However, performance is limited, particularly for minority classes.
+Further experiments are required.
+
+Limitations:
+Filename-derived labels are provisional.
+The dataset is imbalanced.
+Minority-class test samples are limited.
+Results do not establish medical diagnostic accuracy.
