@@ -1,0 +1,17 @@
+
+# Local datasets - never upload
+data/raw/
+data/processed/
+data/external/
+
+# Local dataset manifests and reports
+data/references/*.csv
+data/references/*.html
+data/references/*.txt
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
