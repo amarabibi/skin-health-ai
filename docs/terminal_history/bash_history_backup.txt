@@ -1,0 +1,131 @@
+sudo apt update
+sudo apt upgrade -y
+[200~sudo nano /etc/NetworkManager/conf.d/default-wifi-powersave-on.conf~
+sudo nano /etc/NetworkManager/conf.d/default-wifi-powersave-on.conf
+sudo nano /etc/default/grub
+sudo update-grub && sudo reboot
+sudo systemctl reboot -i
+nmcli radio wifi
+rfkill list
+sudo dmesg -T | grep -iE "wifi|wlan|iwlwifi|rtw|mt79|ath|brcm|rfkill|ac" | tail -n 20
+lspci -nnk | grep -iA3 -E "network|wireless"
+[200~lspci -nnk | grep -A 3 -i network~
+lspci -nnk | grep -A 3 -i network
+[200~iw dev~
+iw dev
+uname -r
+sudo iw dev wlp2s0 set power_save off
+iw dev wlp2s0 get power_save
+sudo mkdir -p /etc/NetworkManager/conf.d
+sudo nano /etc/NetworkManager/conf.d/wifi-powersave.conf
+sudo systemctl restart NetworkManager
+sudo dmesg | grep -Ei 'rtw89|8852|firmware|wifi' | tail -40
+sudo iw dev wlp2s0 set power_save off
+iw dev wlp2s0 get power_save
+modinfo -p rtw89_core
+modinfo -p rtw89_pci
+sudo nano /etc/modprobe.d/rtw89.conf
+sudo reboot
+systemd-inhibit --list
+pgrep -a -f 'unattended-upgrade|apt-get|apt |dpkg'
+ps -ef | grep -E '[a]pt|[d]pkg'
+sudo systemctl reboot -i
+cat /sys/module/rtw89_core/parameters/disable_ps_mode
+[200~python -m venv .venv~
+python -m venv .venv
+python3 --version
+python3 -m venv .venv
+sudo apt update
+sudo apt install python3.14-venv -y
+python -m src.interface.app
+cd ~/Documents/scholarship-finder-deep-learning
+python3 --version
+python3 -m pip --version
+python3 -m pytest -q
+****+9/
+sudo apt update
+sudo apt install python3-pip python3.14-venv -y
+sudo apt update
+sudo apt install git gh -y
+git --version
+gh --version
+gh auth login
+gh auth status
+gh auth login
+gh auth status
+[200~git config --global user.name "Amara bibi"
+git config --global user.email "amararashid8888@gmail.com"~
+git config --global user.name "Amara bibi"
+git config --global user.email "amararashid8888@gmail.com"
+git config --global --list
+gh repo create skin-health-ai   --public   --description "AI-Based Facial Skin Analysis and Lifestyle-Associated Health Assessment Using Deep Learning"   --clone
+cd skin-health-ai
+git remote -v
+gh auth status
+git config user.name
+git remote get-url origin
+cd ~/skin-health-ai
+git pull origin main
+ls -la
+cat README.md
+mkdir -p app
+mkdir -p configs
+mkdir -p data/raw
+mkdir -p data/processed
+mkdir -p data/external
+mkdir -p models/checkpoints
+mkdir -p models/exports
+mkdir -p notebooks
+mkdir -p src/data
+mkdir -p src/training
+mkdir -p src/evaluation
+mkdir -p src/explainability
+mkdir -p tests
+mkdir -p docs
+touch app/__init__.py
+touch app/app.py
+touch app/image_analysis.py
+touch app/questionnaire.py
+touch app/report.py
+touch src/__init__.py
+touch src/data/__init__.py
+touch src/training/__init__.py
+touch src/evaluation/__init__.py
+touch src/explainability/__init__.py
+touch tests/__init__.py
+touch requirements.txt
+touch .gitignore
+touch configs/config.yaml
+touch data/README.md
+touch models/README.md
+nano requirements.txt numpy
+pandas
+pillow
+opencv-python-headless
+matplotlib
+scikit-learn
+streamlit
+ultralytics
+grad-cam
+pyyaml
+tqdm
+cat > requirements.txt << 'EOF'
+numpy
+pandas
+pillow
+opencv-python-headless
+matplotlib
+scikit-learn
+streamlit
+ultralytics
+grad-cam
+pyyaml
+tqdm
+EOF
+
+cat requirements.txt
+sudo apt install python3-venv python3-pip -y
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+pip install -r requirements.txt

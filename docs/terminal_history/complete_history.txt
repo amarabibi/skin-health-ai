@@ -1,0 +1,944 @@
+    1  sudo apt update
+    2  sudo apt upgrade -y
+    3  [200~sudo nano /etc/NetworkManager/conf.d/default-wifi-powersave-on.conf~
+    4  sudo nano /etc/NetworkManager/conf.d/default-wifi-powersave-on.conf
+    5  sudo nano /etc/default/grub
+    6  sudo update-grub && sudo reboot
+    7  sudo systemctl reboot -i
+    8  nmcli radio wifi
+    9  rfkill list
+   10  sudo dmesg -T | grep -iE "wifi|wlan|iwlwifi|rtw|mt79|ath|brcm|rfkill|ac" | tail -n 20
+   11  lspci -nnk | grep -iA3 -E "network|wireless"
+   12  [200~lspci -nnk | grep -A 3 -i network~
+   13  lspci -nnk | grep -A 3 -i network
+   14  [200~iw dev~
+   15  iw dev
+   16  uname -r
+   17  sudo iw dev wlp2s0 set power_save off
+   18  iw dev wlp2s0 get power_save
+   19  sudo mkdir -p /etc/NetworkManager/conf.d
+   20  sudo nano /etc/NetworkManager/conf.d/wifi-powersave.conf
+   21  sudo systemctl restart NetworkManager
+   22  sudo dmesg | grep -Ei 'rtw89|8852|firmware|wifi' | tail -40
+   23  sudo iw dev wlp2s0 set power_save off
+   24  iw dev wlp2s0 get power_save
+   25  modinfo -p rtw89_core
+   26  modinfo -p rtw89_pci
+   27  sudo nano /etc/modprobe.d/rtw89.conf
+   28  sudo reboot
+   29  systemd-inhibit --list
+   30  pgrep -a -f 'unattended-upgrade|apt-get|apt |dpkg'
+   31  ps -ef | grep -E '[a]pt|[d]pkg'
+   32  sudo systemctl reboot -i
+   33  cat /sys/module/rtw89_core/parameters/disable_ps_mode
+   34  [200~python -m venv .venv~
+   35  python -m venv .venv
+   36  python3 --version
+   37  python3 -m venv .venv
+   38  sudo apt update
+   39  sudo apt install python3.14-venv -y
+   40  python -m src.interface.app
+   41  cd ~/Documents/scholarship-finder-deep-learning
+   42  python3 --version
+   43  python3 -m pip --version
+   44  python3 -m pytest -q
+   45  ****+9/
+   46  sudo apt update
+   47  sudo apt install python3-pip python3.14-venv -y
+   48  sudo apt update
+   49  sudo apt install git gh -y
+   50  git --version
+   51  gh --version
+   52  gh auth login
+   53  gh auth status
+   54  gh auth login
+   55  gh auth status
+   56  [200~git config --global user.name "Amara bibi"
+   57  git config --global user.email "amararashid8888@gmail.com"~
+   58  git config --global user.name "Amara bibi"
+   59  git config --global user.email "amararashid8888@gmail.com"
+   60  git config --global --list
+   61  gh repo create skin-health-ai   --public   --description "AI-Based Facial Skin Analysis and Lifestyle-Associated Health Assessment Using Deep Learning"   --clone
+   62  cd skin-health-ai
+   63  git remote -v
+   64  gh auth status
+   65  git config user.name
+   66  git remote get-url origin
+   67  cd ~/skin-health-ai
+   68  git pull origin main
+   69  ls -la
+   70  cat README.md
+   71  mkdir -p app
+   72  mkdir -p configs
+   73  mkdir -p data/raw
+   74  mkdir -p data/processed
+   75  mkdir -p data/external
+   76  mkdir -p models/checkpoints
+   77  mkdir -p models/exports
+   78  mkdir -p notebooks
+   79  mkdir -p src/data
+   80  mkdir -p src/training
+   81  mkdir -p src/evaluation
+   82  mkdir -p src/explainability
+   83  mkdir -p tests
+   84  mkdir -p docs
+   85  touch app/__init__.py
+   86  touch app/app.py
+   87  touch app/image_analysis.py
+   88  touch app/questionnaire.py
+   89  touch app/report.py
+   90  touch src/__init__.py
+   91  touch src/data/__init__.py
+   92  touch src/training/__init__.py
+   93  touch src/evaluation/__init__.py
+   94  touch src/explainability/__init__.py
+   95  touch tests/__init__.py
+   96  touch requirements.txt
+   97  touch .gitignore
+   98  touch configs/config.yaml
+   99  touch data/README.md
+  100  touch models/README.md
+  101  nano requirements.txt numpy
+  102  pandas
+  103  pillow
+  104  opencv-python-headless
+  105  matplotlib
+  106  scikit-learn
+  107  streamlit
+  108  ultralytics
+  109  grad-cam
+  110  pyyaml
+  111  tqdm
+  112  cat > requirements.txt << 'EOF'
+  113  numpy
+  114  pandas
+  115  pillow
+  116  opencv-python-headless
+  117  matplotlib
+  118  scikit-learn
+  119  streamlit
+  120  ultralytics
+  121  grad-cam
+  122  pyyaml
+  123  tqdm
+  124  EOF
+  125  cat requirements.txt
+  126  sudo apt install python3-venv python3-pip -y
+  127  python3 -m venv .venv
+  128  source .venv/bin/activate
+  129  python -m pip install --upgrade pip
+  130  pip install -r requirements.txt
+  131  source .venv/bin/activate
+  132  pip install -r requirements.txt
+  133  python -c 'import numpy, pandas, cv2, matplotlib, sklearn, streamlit, ultralytics; print("ALL LIBRARIES WORKING")'
+  134  mkdir -p notebooks data/references docs
+  135  cat > data/README.md <<'EOF'
+# Dataset Documentation
+
+This project uses publicly available datasets for academic research.
+
+## Target categories
+
+1. Acne
+2. Hyperpigmentation
+3. Redness
+4. Wrinkles
+5. Skin texture
+
+## Dataset evaluation criteria
+
+- Image quality
+- Number of images
+- Annotation availability
+- Class distribution
+- Skin-tone diversity
+- Dataset licensing
+- Suitability for classification or object detection
+
+Raw datasets must not be committed to GitHub.
+EOF
+
+  136  git add data/README.md
+  137  git commit -m "Add dataset research documentation"
+  138  git push origin main
+  139  git add data/README.md
+  140  git commit -m "Add dataset research documentation"
+  141  git push origin main
+  142  find ~/Downloads ~/skin-health-ai/data -maxdepth 4 -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" -o -iname "*.csv" -o -iname "*.json" -o -iname "*.zip" -o -iname "*.tar" -o -iname "*.parquet" \) 2>/dev/null | head -60
+  143  du -sh ~/Downloads/* 2>/dev/null | sort -h
+  144  find ~/Downloads ~/skin-health-ai/data -type f \( -iname "*.jpg" -o -iname "*.jpeg" -o -iname "*.png" \) 2>/dev/null | wc -l
+  145  find ~/Downloads ~/skin-health-ai/data -type f \( -iname "*.csv" -o -iname "*.json" -o -iname "*.parquet" \) 2>/dev/null | head -40
+  146  find ~ -maxdepth 5 -type f \( -iname "*.zip" -o -iname "*.tar.gz" -o -iname "*.tgz" -o -iname "*.csv" -o -iname "*.json" -o -iname "*.parquet" -o -iname "*.7z" \) 2>/dev/null | head -80
+  147  du -ah ~/Downloads 2>/dev/null | sort -h | tail -20
+  148  find ~ -maxdepth 4 -type d \( -iname "*scin*" -o -iname "*fitzpatrick*" -o -iname "*acne*" \) 2>/dev/null
+  149  find ~ -maxdepth 4 -type d \( -iname "*scin*" -o -iname "*fitzpatrick*" -o -iname "*acne*" \) 2>/dev/null
+  150  echo "========== SCIN =========="
+  151  du -sh ~/Downloads/scin-main
+  152  find ~/Downloads/scin-main -maxdepth 3 -type f | head -25
+  153  echo "========== FITZPATRICK17K =========="
+  154  du -sh ~/Downloads/fitzpatrick17k-main
+  155  find ~/Downloads/fitzpatrick17k-main -maxdepth 3 -type f | head -25
+  156  echo "========== IMAGE COUNTS =========="
+  157  for d in ~/Downloads/scin-main ~/Downloads/fitzpatrick17k-main; do     echo "$d";     find "$d" -type f | grep -Ei '\.(jpg|jpeg|png|webp)$' | wc -l; done
+  158  cd ~/skin-health-ai
+  159  echo "===== CSV HEADERS ====="
+  160  head -2 ~/Downloads/fitzpatrick17k-main/fitzpatrick17k.csv
+  161  echo "===== ACNE RECORDS ====="
+  162  grep -i "acne" ~/Downloads/fitzpatrick17k-main/fitzpatrick17k.csv | head -10
+  163  echo "===== DATASET SIZE ====="
+  164  wc -l ~/Downloads/fitzpatrick17k-main/fitzpatrick17k.csv
+  165  cat ~/Downloads/scin-main/README.md | head -80
+  166  cat ~/Downloads/scin-main/dataset_schema.md | head -80
+  167  python3 - <<'PY'
+import csv
+from collections import Counter
+
+path = "/home/amara-bibi/Downloads/fitzpatrick17k-main/fitzpatrick17k.csv"
+
+with open(path, newline='', encoding='utf-8') as f:
+    rows = list(csv.DictReader(f))
+
+acne = [r for r in rows if 'acne' in r['label'].lower()]
+
+print("TOTAL RECORDS:", len(rows))
+print("ACNE RECORDS:", len(acne))
+print("\nACNE CATEGORIES:")
+
+for label, count in Counter(r['label'] for r in acne).most_common():
+    print(f"{label}: {count}")
+
+print("\nSKIN TONE DISTRIBUTION:")
+for tone, count in sorted(Counter(r['fitzpatrick_scale'] for r in acne).items()):
+    print(f"Type {tone}: {count}")
+
+print("\nSAMPLE IMAGE URLS:")
+for row in acne[:5]:
+    print(row['label'], row['url'])
+PY
+
+  168  cd ~/skin-health-ai
+  169  mkdir -p data/references
+  170  python3 - <<'PY'
+import csv
+
+source = "/home/amara-bibi/Downloads/fitzpatrick17k-main/fitzpatrick17k.csv"
+output = "data/references/acne_candidates.csv"
+
+with open(source, newline="", encoding="utf-8") as f:
+    rows = list(csv.DictReader(f))
+
+acne = [
+    row for row in rows
+    if "acne" in row["label"].lower()
+]
+
+with open(output, "w", newline="", encoding="utf-8") as f:
+    writer = csv.DictWriter(f, fieldnames=acne[0].keys())
+    writer.writeheader()
+    writer.writerows(acne)
+
+print("Acne records exported:", len(acne))
+print("Saved to:", output)
+PY
+
+  171  python3 - <<'PY'
+import csv
+from collections import Counter
+
+path = "/home/amara-bibi/Downloads/fitzpatrick17k-main/fitzpatrick17k.csv"
+
+with open(path, newline="", encoding="utf-8") as f:
+    rows = list(csv.DictReader(f))
+
+labels = Counter(
+    r["label"] for r in rows
+    if "acne" not in r["label"].lower()
+)
+
+print("TOP 30 NON-ACNE CATEGORIES")
+
+for label, count in labels.most_common(30):
+    print(f"{label}: {count}")
+PY
+
+  172  git add data/references/acne_candidates.csv
+  173  git commit -m "Add Fitzpatrick17k acne metadata"
+  174  git push origin main
+  175  git branch -M main
+  176  git push -u origin main
+  177  git branch -vv
+  178  git status
+  179  git add .gitignore requirements.txt app/ configs/ models/ src/ tests/
+  180  git commit -m "Add initial project structure and configuration"
+  181  git push origin main
+  182  git status
+  183  cd ~/skin-health-ai
+  184  mkdir -p scripts data/references
+  185  cat > scripts/prepare_dataset.py <<'PY'
+import csv
+import random
+from collections import Counter
+
+SOURCE = "/home/amara-bibi/Downloads/fitzpatrick17k-main/fitzpatrick17k.csv"
+OUTPUT = "data/references"
+
+random.seed(42)
+
+with open(SOURCE, newline="", encoding="utf-8") as f:
+    rows = list(csv.DictReader(f))
+
+# Remove duplicate image records
+unique = {}
+for row in rows:
+    unique[row["md5hash"]] = row
+
+rows = list(unique.values())
+
+# Separate acne and comparison candidates
+acne = [
+    r for r in rows
+    if "acne" in r["label"].lower()
+]
+
+non_acne = [
+    r for r in rows
+    if "acne" not in r["label"].lower()
+]
+
+# Balance candidate metadata
+sample_size = min(len(acne), len(non_acne), 518)
+
+random.shuffle(acne)
+random.shuffle(non_acne)
+
+selected = []
+
+for row in acne[:sample_size]:
+    selected.append({**row, "target": "acne"})
+
+for row in non_acne[:sample_size]:
+    selected.append({**row, "target": "other_skin_condition"})
+
+random.shuffle(selected)
+
+# Save candidate manifest
+fields = list(selected[0].keys())
+
+with open(f"{OUTPUT}/experiment_manifest.csv", "w",
+          newline="", encoding="utf-8") as f:
+    writer = csv.DictWriter(f, fieldnames=fields)
+    writer.writeheader()
+    writer.writerows(selected)
+
+# Save category statistics
+counts = Counter(r["label"] for r in rows)
+
+with open(f"{OUTPUT}/dataset_statistics.txt", "w") as f:
+    f.write(f"Unique records: {len(rows)}\n")
+    f.write(f"Acne candidates: {len(acne)}\n")
+    f.write(f"Comparison candidates: {len(non_acne)}\n")
+    f.write(f"Selected per class: {sample_size}\n\n")
+    f.write("Most common labels:\n")
+
+    for label, count in counts.most_common(30):
+        f.write(f"{label}: {count}\n")
+
+print("DATASET PREPARATION COMPLETE")
+print("Acne candidates:", sample_size)
+print("Comparison candidates:", sample_size)
+print("Total candidates:", len(selected))
+print("Manifest: data/references/experiment_manifest.csv")
+PY
+
+  186  python3 scripts/prepare_dataset.py
+  187  cat data/references/dataset_statistics.txt
+  188  git add scripts/
+  189  git commit -m "Add automated dataset preparation pipeline"
+  190  git push origin main
+  191  cd ~/skin-health-ai
+  192  python3 scripts/prepare_dataset.py
+  193  python3 - <<'PY'
+import csv
+import urllib.request
+from collections import Counter
+
+path = "data/references/experiment_manifest.csv"
+
+with open(path, newline="", encoding="utf-8") as f:
+    rows = list(csv.DictReader(f))
+
+sample = rows[:60]
+results = Counter()
+
+for i, row in enumerate(sample, 1):
+    url = row["url"]
+    try:
+        req = urllib.request.Request(
+            url,
+            method="HEAD",
+            headers={"User-Agent": "Mozilla/5.0"}
+        )
+        with urllib.request.urlopen(req, timeout=8) as response:
+            status = response.status
+    except Exception:
+        status = "FAILED"
+
+    results[str(status)] += 1
+    print(f"{i}/60 | {row['target']} | {status}")
+
+print("\n===== SUMMARY =====")
+for status, count in results.items():
+    print(status, count)
+PY
+
+  194  cd ~/skin-health-ai
+  195  cat > scripts/check_images.py <<'PY'
+import csv
+import urllib.request
+import urllib.error
+from collections import Counter
+
+path = "data/references/experiment_manifest.csv"
+
+with open(path, newline="", encoding="utf-8") as f:
+    rows = list(csv.DictReader(f))
+
+# Six acne and six comparison images
+acne = [r for r in rows if r["target"] == "acne"][:6]
+other = [r for r in rows if r["target"] == "other_skin_condition"][:6]
+
+sample = acne + other
+
+counts = Counter()
+
+for i, row in enumerate(sample, 1):
+    url = row["url"]
+
+    try:
+        req = urllib.request.Request(
+            url,
+            headers={"User-Agent": "Mozilla/5.0"}
+        )
+
+        with urllib.request.urlopen(req, timeout=10) as response:
+            content = response.read(32)
+            status = response.status
+            content_type = response.headers.get("Content-Type", "")
+
+            if content.startswith(b"\xff\xd8\xff"):
+                image_type = "JPEG"
+            elif content.startswith(b"\x89PNG"):
+                image_type = "PNG"
+            elif content.startswith(b"RIFF") and content[8:12] == b"WEBP":
+                image_type = "WEBP"
+            else:
+                image_type = "UNKNOWN"
+
+            result = "VALID" if image_type != "UNKNOWN" else "NOT_IMAGE"
+
+            print(
+                f"{i}/12 | {row['target']} | "
+                f"{status} | {image_type} | {content_type} | {result}"
+            )
+
+    except Exception as e:
+        result = "FAILED"
+        print(f"{i}/12 | {row['target']} | {type(e).__name__}: {e}")
+
+    counts[result] += 1
+
+print("\n===== FINAL RESULTS =====")
+for key, value in counts.items():
+    print(key, value)
+PY
+
+  196  python3 scripts/check_images.py
+  197  mkdir -p ~/skin-health-ai/data/raw/facial_skin
+  198  python3 - <<'PY'
+import glob
+import zipfile
+import os
+
+files = glob.glob(os.path.expanduser("~/Downloads/*.zip"))
+
+for f in files:
+    if "facial" in os.path.basename(f).lower() or "skin" in os.path.basename(f).lower():
+        print("Dataset:", f)
+        print("Size:", round(os.path.getsize(f)/1024/1024, 2), "MB")
+
+        with zipfile.ZipFile(f) as z:
+            print("Files inside:", len(z.namelist()))
+            print("Sample files:")
+            print(*z.namelist()[:20], sep="\n")
+        break
+else:
+    print("Dataset ZIP not found. Check Downloads.")
+PY
+
+  199  python3 -m zipfile -e ~/Downloads/YOUR_DATASET.zip ~/skin-health-ai/data/raw/facial_skin
+  200  import os
+  201  from collections import Counter
+  202  extensions = ('.jpg', '.jpeg', '.png', '.webp')
+  203  total_images = 0
+  204  print("========== DATASET STRUCTURE ==========")
+  205  for root, dirs, files in os.walk(path):
+  206  print("\nTOTAL IMAGES:", total_images)
+  207  print("DATASET PATH:", path)
+  208  find ~/Downloads -maxdepth 2 -type f \( -iname "*.zip" -o -iname "*.tar.gz" -o -iname "*.7z" \) -printf '%f | %s bytes\n'
+  209  mkdir -p ~/skin-health-ai/data/raw/acne
+  210  python3 -m zipfile -e ~/Downloads/ACTUAL_DATASET_NAME.zip ~/skin-health-ai/data/raw/acne
+  211  mkdir -p ~/skin-health-ai/data/raw/acne
+  212  python3 -m zipfile -e ~/Downloads/acne.zip ~/skin-health-ai/data/raw/acne
+  213  mkdir -p ~/skin-health-ai/data/raw/acne
+  214  python3 -m zipfile -e ~/Downloads/archive.zip ~/skin-health-ai/data/raw/acne
+  215  python3 - <<'PY'
+import os
+
+path = os.path.expanduser("~/skin-health-ai/data/raw/acne")
+extensions = (".jpg", ".jpeg", ".png", ".webp")
+
+total = 0
+
+for root, dirs, files in os.walk(path):
+    images = [f for f in files if f.lower().endswith(extensions)]
+    if images:
+        print(os.path.basename(root), ":", len(images), "images")
+        total += len(images)
+
+print("\nTOTAL IMAGES:", total)
+PY
+
+  216  cd ~/skin-health-ai
+  217  python3 - <<'PY'
+import os
+from collections import Counter
+
+path = "data/raw/acne"
+
+extensions = Counter()
+subfolders = Counter()
+samples = []
+
+for root, dirs, files in os.walk(path):
+    for d in dirs:
+        subfolders[d] += 1
+
+    for f in files:
+        ext = os.path.splitext(f)[1].lower()
+        extensions[ext] += 1
+
+        if len(samples) < 20:
+            samples.append(os.path.join(root, f))
+
+print("IMAGE FORMATS:")
+print(extensions)
+
+print("\nSUBFOLDERS:")
+print(subfolders)
+
+print("\nSAMPLE FILENAMES:")
+for f in samples:
+    print(f)
+
+print("\nTOTAL SIZE:")
+os.system("du -sh data/raw/acne")
+PY
+
+  218  cd ~/skin-health-ai
+  219  cat > scripts/audit_dataset.py <<'PY'
+import os
+import re
+import csv
+from collections import Counter
+
+ROOT = "data/raw/acne/Acne"
+
+categories = {
+    "acne_cystic": ["cystic"],
+    "acne_comedonal": ["comedone", "comedonal"],
+    "acne_general": ["acne"],
+    "pigmentation": ["pigmentation", "dark_spot"],
+    "perioral_dermatitis": ["perioral"],
+    "hidradenitis": ["hidradenitis"],
+    "rosacea": ["rosacea"],
+    "eczema": ["eczema"],
+    "other": []
+}
+
+counts = Counter()
+records = []
+unknown = []
+
+for root, dirs, files in os.walk(ROOT):
+    for filename in files:
+        name = filename.lower()
+        if not name.endswith((".jpg", ".jpeg", ".png", ".webp", ".ashx")):
+            continue
+
+        category = "unknown"
+
+        for label, keywords in categories.items():
+            if keywords and any(word in name for word in keywords):
+                category = label
+                break
+
+        counts[category] += 1
+
+        records.append({
+            "filename": filename,
+            "path": os.path.join(root, filename),
+            "provisional_category": category
+        })
+
+        if category == "unknown":
+            unknown.append(filename)
+
+os.makedirs("data/references", exist_ok=True)
+
+with open("data/references/image_audit.csv", "w", newline="") as f:
+    writer = csv.DictWriter(
+        f,
+        fieldnames=["filename", "path", "provisional_category"]
+    )
+    writer.writeheader()
+    writer.writerows(records)
+
+print("\n========== DATASET AUDIT ==========")
+
+for category, count in counts.most_common():
+    print(f"{category}: {count}")
+
+print("\nTOTAL:", len(records))
+print("UNKNOWN LABELS:", len(unknown))
+
+print("\nUNKNOWN EXAMPLES:")
+for name in unknown[:20]:
+    print(name)
+
+print("\nSaved: data/references/image_audit.csv")
+PY
+
+  220  python3 scripts/audit_dataset.py
+  221  cd ~/skin-health-ai
+  222  cat > scripts/validate_dataset.py <<'PY'
+import os
+import csv
+import hashlib
+from collections import Counter, defaultdict
+
+ROOT = "data/raw/acne/Acne"
+OUTPUT = "data/references"
+
+counts = Counter()
+hashes = defaultdict(list)
+records = []
+
+for root, dirs, files in os.walk(ROOT):
+    for filename in files:
+
+        path = os.path.join(root, filename)
+
+        if not filename.lower().endswith(
+            (".jpg", ".jpeg", ".png", ".webp")
+        ):
+            continue
+
+        name = filename.lower()
+
+        if "cystic" in name:
+            label = "cystic_acne"
+        elif "comedo" in name or "comedone" in name:
+            label = "comedonal_acne"
+        elif "acne" in name:
+            label = "acne"
+        elif "pigmentation" in name:
+            label = "pigmentation"
+        elif "rosacea" in name:
+            label = "rosacea"
+        elif "perioral" in name:
+            label = "perioral_dermatitis"
+        elif "hidradenitis" in name:
+            label = "hidradenitis"
+        else:
+            label = "unknown"
+
+        counts[label] += 1
+
+        digest = hashlib.md5(open(path, "rb").read()).hexdigest()
+        hashes[digest].append(path)
+
+        records.append({
+            "filename": filename,
+            "path": path,
+            "label": label,
+            "md5": digest
+        })
+
+os.makedirs(OUTPUT, exist_ok=True)
+
+with open(f"{OUTPUT}/validated_manifest.csv", "w", newline="") as f:
+    writer = csv.DictWriter(f, fieldnames=records[0].keys())
+    writer.writeheader()
+    writer.writerows(records)
+
+duplicates = {
+    digest: paths
+    for digest, paths in hashes.items()
+    if len(paths) > 1
+}
+
+print("\n===== CORRECTED CLASS DISTRIBUTION =====")
+
+for label, count in counts.most_common():
+    print(f"{label}: {count}")
+
+print("\nTotal images:", len(records))
+print("Duplicate groups:", len(duplicates))
+print("Duplicate files:", sum(len(v)-1 for v in duplicates.values()))
+print("\nSaved: data/references/validated_manifest.csv")
+PY
+
+  223  python3 scripts/validate_dataset.py
+  224  cd ~/skin-health-ai
+  225  cat > scripts/build_clean_manifest.py <<'PY'
+import csv
+from collections import Counter
+
+SOURCE = "data/references/validated_manifest.csv"
+OUTPUT = "data/references/clean_manifest.csv"
+
+mapping = {
+    "acne": "acne",
+    "comedonal_acne": "acne",
+    "cystic_acne": "acne",
+    "pigmentation": "pigmentation",
+    "rosacea": "rosacea",
+    "perioral_dermatitis": "perioral_dermatitis"
+}
+
+seen = set()
+records = []
+counts = Counter()
+conflicts = 0
+
+with open(SOURCE, newline="", encoding="utf-8") as f:
+    rows = list(csv.DictReader(f))
+
+# Identify duplicate hashes with conflicting labels
+hash_labels = {}
+
+for row in rows:
+    label = mapping.get(row["label"])
+    if label:
+        hash_labels.setdefault(row["md5"], set()).add(label)
+
+conflicting_hashes = {
+    h for h, labels in hash_labels.items() if len(labels) > 1
+}
+
+for row in rows:
+    label = mapping.get(row["label"])
+
+    if not label:
+        continue
+
+    digest = row["md5"]
+
+    if digest in conflicting_hashes:
+        conflicts += 1
+        continue
+
+    if digest in seen:
+        continue
+
+    seen.add(digest)
+
+    records.append({
+        "path": row["path"],
+        "label": label,
+        "md5": digest
+    })
+
+    counts[label] += 1
+
+with open(OUTPUT, "w", newline="", encoding="utf-8") as f:
+    writer = csv.DictWriter(
+        f,
+        fieldnames=["path", "label", "md5"]
+    )
+    writer.writeheader()
+    writer.writerows(records)
+
+print("\n===== CLEAN DATASET =====")
+
+for label, count in counts.most_common():
+    print(f"{label}: {count}")
+
+print("\nTotal usable candidates:", len(records))
+print("Conflicting duplicate records excluded:", conflicts)
+print("Saved:", OUTPUT)
+PY
+
+  226  python3 scripts/build_clean_manifest.py
+  227  cd ~/skin-health-ai
+  228  cat > scripts/make_review_gallery.py <<'PY'
+import csv
+import random
+import html
+from collections import defaultdict
+from pathlib import Path
+
+random.seed(42)
+
+with open("data/references/clean_manifest.csv", newline="") as f:
+    rows = list(csv.DictReader(f))
+
+groups = defaultdict(list)
+
+for row in rows:
+    groups[row["label"]].append(row)
+
+output = Path("data/references/review_gallery.html")
+
+parts = [
+    "<html><head><title>Skin Dataset Review</title>",
+    """<style>
+    body{font-family:Arial;margin:25px;background:#f5f5f5}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+    .card{background:white;padding:10px;border-radius:8px}
+    img{width:100%;height:180px;object-fit:contain}
+    h2{margin-top:35px}
+    small{overflow-wrap:anywhere}
+    </style></head><body>""",
+    "<h1>Facial Skin Dataset Review</h1>"
+]
+
+for label, images in groups.items():
+    sample = random.sample(images, min(20, len(images)))
+
+    parts.append(f"<h2>{html.escape(label)} ({len(images)} total)</h2>")
+    parts.append('<div class="grid">')
+
+    for row in sample:
+        uri = Path(row["path"]).resolve().as_uri()
+        parts.append(
+            f'<div class="card"><img src="{uri}">'
+            f'<small>{html.escape(Path(row["path"]).name)}</small></div>'
+        )
+
+    parts.append("</div>")
+
+parts.append("</body></html>")
+
+output.write_text("\n".join(parts), encoding="utf-8")
+
+print("Gallery created:", output)
+print("Classes reviewed:", len(groups))
+print("Images displayed:", sum(min(20, len(v)) for v in groups.values()))
+PY
+
+  229  python3 scripts/make_review_gallery.py
+  230  xdg-open data/references/review_gallery.html
+  231  git add scripts/make_review_gallery.py
+  232  git commit -m "Add visual dataset review gallery"
+  233  git push origin main
+  234  git pull --rebase origin main && git push origin main
+  235  git status
+  236  cd ~/skin-health-ai
+  237  cat >> .gitignore <<'EOF'
+
+# Local datasets - never upload
+data/raw/
+data/processed/
+data/external/
+
+# Local dataset manifests and reports
+data/references/*.csv
+data/references/*.html
+data/references/*.txt
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Virtual environment
+.venv/
+EOF
+
+  238  git add .gitignore scripts/
+  239  git commit -m "Add dataset validation and preparation tools"
+  240  git pull --rebase origin main
+  241  git push origin main
+  242  git status
+  243  cd ~/skin-health-ai
+  244  python3 - <<'PY'
+import os
+import zipfile
+
+source = "data/raw/acne/Acne"
+output = "data/raw/acne_training_data.zip"
+
+extensions = (".jpg", ".jpeg", ".png", ".webp")
+
+with zipfile.ZipFile(output, "w", zipfile.ZIP_STORED) as z:
+    count = 0
+
+    for root, dirs, files in os.walk(source):
+        for file in files:
+            if file.lower().endswith(extensions):
+                path = os.path.join(root, file)
+                z.write(path, os.path.relpath(path, "data/raw"))
+                count += 1
+
+print("Images packaged:", count)
+print("Archive:", output)
+print("Size:", round(os.path.getsize(output)/1024/1024, 2), "MB")
+PY
+
+  245  echo "===== CPU ====="
+  246  lscpu | grep -E 'Model name|CPU\(s\)'
+  247  echo "===== RAM ====="
+  248  free -h
+  249  echo "===== GPU ====="
+  250  lspci | grep -Ei 'VGA|3D|Display'
+  251  echo "===== DISK SPACE ====="
+  252  df -h /
+  253  cd ~/skin-health-ai
+  254  python - <<'PY'
+import importlib.util
+
+packages = [
+    "torch",
+    "torchvision",
+    "tensorflow",
+    "numpy",
+    "pandas",
+    "PIL",
+    "cv2",
+    "matplotlib",
+    "sklearn",
+    "streamlit"
+]
+
+print("===== INSTALLED LIBRARIES =====")
+
+for package in packages:
+    installed = importlib.util.find_spec(package) is not None
+    print(f"{package}: {'AVAILABLE' if installed else 'NOT INSTALLED'}")
+PY
+
+  255  echo "===== PYTHON VERSION ====="
+  256  python --version
+  257  echo "===== AVAILABLE PYTHON VERSIONS ====="
+  258  ls /usr/bin/python3*
+  259  echo "===== PIP CACHE ====="
+  260  python -m pip cache info
+  261  echo "===== CACHED PACKAGES ====="
+  262  python -m pip cache list | head -30
+  263  echo "===== VIRTUAL ENVIRONMENT ====="
+  264  echo $VIRTUAL_ENV
+  265  cd ~/skin-health-ai
+  266  python -m pip install numpy pillow matplotlib scikit-learn
+  267  cd ~/skin-health-ai
+  268  mkdir -p docs/terminal_history
+  269  history > docs/terminal_history/complete_history.txt
