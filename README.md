@@ -123,6 +123,16 @@ Some directories and scripts may evolve as development continues. Large datasets
 
 The current server binds to `127.0.0.1:8000), so it is intended for use on the same computer.
 
+### Check prerequisites
+
+From the repository root, activate the environment that contains the required packages and run:
+
+\`\`\`bash
+python scripts/preflight_check.py
+\`\`\`
+
+The preflight script checks the Python packages and essential project files. It also reports whether the local dataset manifest and trained checkpoint are present.
+
 ### Start
 
 From the repository root, activate the environment that contains the required packages, then run:
@@ -148,6 +158,8 @@ outputs/checkpoints/best_custom_cnn.pth
 The checkpoint is not stored in this repository. Keep a trusted local copy alongside the project before starting the server.
 
 ## Training and evaluation
+
+Install the dependencies listed in \`requirements.txt\` in a suitable Python environment. Choose the CPU or accelerator-specific PyTorch build appropriate for your machine using the official PyTorch installation selector. The project was demonstrated on CPU.
 
 The main training script is:
 
