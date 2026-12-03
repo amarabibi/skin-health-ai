@@ -1,11 +1,12 @@
-numpy
-pandas
-pillow
-opencv-python-headless
-matplotlib
-scikit-learn
-streamlit
-ultralytics
-grad-cam
-pyyaml
-tqdm
+# Core runtime and training dependencies
+numpy>=1.24
+pandas>=2.0
+Pillow>=10.0
+matplotlib>=3.7
+scikit-learn>=1.3
+
+# Deep-learning framework
+# Install the CPU or accelerator-specific PyTorch build appropriate
+# for your operating system from https://pytorch.org/get-started/locally/
+torch>=2.1
+torchvision>=0.16
