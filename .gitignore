@@ -15,3 +15,25 @@ __pycache__/
 
 # Virtual environment
 .venv/
+
+# Raw datasets and private photographs
+data/raw/
+*.jpg
+*.jpeg
+*.png
+*.webp
+
+# Python environments
+.venv/
+__pycache__/
+*.pyc
+
+# Large trained model weights
+outputs/checkpoints/
+outputs/mobilenetv2/
+*.pth
+*.pt
+
+# Temporary files
+*.log
+.DS_Store

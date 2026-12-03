@@ -1,0 +1,13 @@
+                     precision    recall  f1-score   support
+
+               acne       0.35      0.50      0.41        56
+perioral_dermatitis       0.11      0.25      0.15         8
+       pigmentation       0.83      0.56      0.67       137
+            rosacea       0.32      0.75      0.44         8
+
+           accuracy                           0.54       209
+          macro avg       0.40      0.52      0.42       209
+       weighted avg       0.65      0.54      0.57       209
+
+Test Accuracy: 0.5407
+Macro F1-score: 0.4207
