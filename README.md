@@ -102,6 +102,12 @@ Training notebooks will be designed to run in Google Colab where GPU acceleratio
 
 No model has been trained and no diagnostic performance is claimed at this stage.
 
+
+## Project contributors
+
+- **Amara Bibi**
+- **Marium**
+
 ## Academic project
 
 This repository is being developed as a Deep Learning course project. Methods, datasets, experiments, metrics, and limitations will be documented as implementation progresses.
